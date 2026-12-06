@@ -13,6 +13,15 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    "version": "90.3.0",
+    "date": "2026-12-06",
+    "title": "Easier getting around",
+    "items": [
+      { "type": "feature", "text": "The sidebar now stays open beside the page from 1000px wide, so the 13-inch iPad held upright and the 10.2-inch iPad held sideways get it too. On a keyboard, Ctrl+\\ (Cmd+\\ on a Mac) presses the sidebar button and / jumps to search. The sidebar now starts with Recently opened: the last five pages you visited, one tap away (Clear empties it)." },
+      { "type": "correction", "text": "Full screen now stretches the page across the whole screen instead of keeping a narrow reading column, and its exit button sits in the top-right corner so it no longer covers the chapter bar." }
+    ]
+  },
+  {
     "version": "90.2.0",
     "date": "2026-12-06",
     "title": "Full screen from the sidebar button",
