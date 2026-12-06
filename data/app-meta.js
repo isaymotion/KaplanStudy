@@ -3,9 +3,9 @@ window.APP_META = {
   name: 'Kaplan Study',
   short: 'Kaplan',
   tagline: 'Synopsis of Psychiatry companion',
-  version: '90.1.2',
+  version: '90.2.0',
   repo: 'KaplanStudy',
-  attribution: 'App created by Isabella Navarro, MD. Latest version November 2026. isaymotion@gmail.com'
+  attribution: 'App created by Isabella Navarro, MD. Latest version December 2026. isaymotion@gmail.com'
 };
 
 /* Other isaymotion apps, listed as the last group ("Other apps") in the menu. External links only:

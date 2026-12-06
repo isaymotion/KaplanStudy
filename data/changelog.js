@@ -13,6 +13,14 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    "version": "90.2.0",
+    "date": "2026-12-06",
+    "title": "Full screen from the sidebar button",
+    "items": [
+      { "type": "feature", "text": "On iPad and computers the sidebar button now has a third step: press it once to hide the sidebar, again for full screen (top bar, sidebar, chapter contents and bottom tabs all hidden), and the floating button in the same corner, or Esc, brings everything back. On iPad held upright the button goes straight to full screen. Your place on the page stays put each time." }
+    ]
+  },
+  {
     "version": "90.1.2",
     "date": "2026-11-16",
     "title": "Recheck of drug and legal update boxes",
