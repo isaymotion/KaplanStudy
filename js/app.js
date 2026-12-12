@@ -458,6 +458,7 @@
       case 'mistakes': return renderMistakes();
       case 'weak': return renderWeak();
       case 'tools': return TOOLS ? TOOLS.route(p) : renderMissing();
+      case 'bee': return BEE ? BEE.route(p) : renderMissing();
       case 'bookmarks': return renderBookmarks();
       case 'exam':
         if (p[1] === 'run') return renderExamRun();
@@ -559,6 +560,7 @@
         '<div class="tools">' +
           '<a class="tool" href="#/exam"><span class="tool__name">Board-style exam</span><span class="tool__meta">' + (lastExam ? 'Last score ' + pct(lastExam.score, lastExam.total) + '%' : 'Timed clinical cases from every chapter') + '</span></a>' +
           '<a class="tool" href="#/tools"><span class="tool__name">Clinical tools</span><span class="tool__meta">Rating scales (PHQ-9, GAD-7, AIMS, CIWA-Ar, COWS, C-SSRS) and dose and level calculators</span></a>' +
+          (BEE ? BEE.homeTile() : '') +
           '<a class="tool" href="#/weak"><span class="tool__name">Weak topics</span><span class="tool__meta">Your exam answers and flashcard ratings, pooled by topic, weakest first</span></a>' +
           '<a class="tool" href="#/mistakes"><span class="tool__name">Mistakes</span><span class="tool__meta">' + (mk ? plural(mk, 'case') + ' to revisit' : 'Cases you miss collect here') + '</span></a>' +
           '<a class="tool" href="#/glossary"><span class="tool__name">Glossary</span><span class="tool__meta">' + (KS.glossary || []).length + ' signs and symptoms</span></a>' +
@@ -3742,6 +3744,7 @@
     exam: '<circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 2M9.5 3h5"/>',
     mistakes: '<path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.01"/>',
     weak: '<path d="M4 20h16M7 16v-4M12 16V8M17 16v-7"/>',
+    bee: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
     bookmark: '<path d="M6.5 3.5h11v17l-5.5-4.5-5.5 4.5z"/>',
     pill: '<rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-35 12 12)"/><path d="M9.3 8.1l5.2 7.6"/>',
     book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
@@ -3762,6 +3765,7 @@
     { tkey: 'nav.home', href: '#/', icon: 'home', group: 'Start', key: '' },
     { tkey: 'nav.review', href: '#/review', icon: 'review', group: 'Study tools', key: 'review', badge: 'review' },
     { tkey: 'nav.exam', href: '#/exam', icon: 'exam', group: 'Study tools', key: 'exam' },
+    { tkey: 'nav.bee', href: '#/bee', icon: 'bee', group: 'Study tools', key: 'bee' },
     { tkey: 'nav.mistakes', href: '#/mistakes', icon: 'mistakes', group: 'Study tools', key: 'mistakes', badge: 'mistakes' },
     { tkey: 'nav.weak', href: '#/weak', icon: 'weak', group: 'Study tools', key: 'weak' },
     { tkey: 'nav.bookmarks', href: '#/bookmarks', icon: 'bookmark', group: 'Study tools', key: 'bookmarks' },
@@ -4333,7 +4337,7 @@
   applyStatic();
   buildNav();
 
-  var DRUG = null, TOOLS = null;
+  var DRUG = null, TOOLS = null, BEE = null;
   loadAll().then(function () {
     if (KS.drugModule) {
       DRUG = KS.drugModule({
@@ -4345,6 +4349,11 @@
       });
       DRUG.inject();
     }
+    if (KS.beeModule) BEE = KS.beeModule({
+      esc: esc, fmt: fmt, store: store, plural: plural, shuffle: shuffle, toast: toast, setView: setView, main: function () { return main; },
+      setCleanup: function (fn) { view.cleanup = fn; }, chapter: chapter, allChapters: allChapters, renderMissing: renderMissing,
+      cards: function () { return CARDS; }, startExam: startExam, weakData: weakData, quizLink: quizLink
+    });
     if (KS.toolsModule) TOOLS = KS.toolsModule({ esc: esc, fmt: fmt, plural: plural, toast: toast, setView: setView, main: function () { return main; }, chapter: chapter, renderMissing: renderMissing });
     indexCards();
     buildNav();

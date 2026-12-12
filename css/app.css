@@ -1477,3 +1477,67 @@ html.focus-mode body { padding-top: env(safe-area-inset-top, 0px); }
 .focus-steps .focus-step { position: static; }
 .focus-steps.is-idle .focus-step { opacity: .28; }
 .focus-steps .focus-step:hover, .focus-steps .focus-step:focus-visible { opacity: 1; }
+
+/* ---------- Kaplan Quiz Bee prep (js/bee.js) ---------- */
+.bee .eyebrow { margin: 0 0 4px; font: 800 .78rem/1 var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); }
+.bee-count { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin: 0 0 18px; }
+.bee-count div { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--surface); }
+.bee-count strong { font: 800 1.6rem/1.1 var(--sans); }
+.bee-count span { font-size: .82rem; color: var(--ink-3); }
+.bee-now { padding: 14px 16px; margin: 0 0 18px; border: 1px solid var(--rule); border-left: 4px solid var(--m-case); border-radius: var(--r-md); background: var(--surface); }
+.bee-weeks { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin: 0 0 18px; }
+.bee-week { padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--surface); }
+.bee-week h3 { margin: 0 0 2px; font: 800 1.05rem/1.3 var(--sans); }
+.bee-week p { margin: 0 0 6px; }
+.bee-meter { height: 8px; border-radius: 4px; background: var(--tint); overflow: hidden; margin: 6px 0 4px; }
+.bee-meter span { display: block; height: 100%; background: var(--m-case); border-radius: 4px; }
+.bee-meter--bad span { background: var(--bad); }
+.bee-sub { font-size: .85rem; color: var(--ink-3); margin: 0 0 6px; }
+.bee-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bee-note { margin-top: 18px; font-size: .88rem; }
+.bee-chlist, .bee-plist { list-style: none; margin: 6px 0 10px; padding: 0; }
+.bee-chlist li { padding: 4px 0; }
+.bee-plist li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.bee-plist label { display: flex; gap: 10px; align-items: flex-start; min-height: 32px; cursor: pointer; }
+.bee-plist input, .bee-check input { width: 20px; height: 20px; flex: none; }
+.bee-plinks { font-size: .85rem; white-space: nowrap; }
+.bee-pw { padding: 14px 16px; margin: 0 0 12px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--surface); }
+.bee-pw h2 { margin: 0 0 6px; font: 800 1.05rem/1.3 var(--sans); }
+.bee-pw.is-now { border-color: var(--m-case); box-shadow: 0 0 0 2px var(--m-case) inset; }
+.bee-pw.is-past { opacity: .7; }
+.bee-wtable select { min-height: 40px; }
+.bee-setup fieldset { border: 0; padding: 0; margin: 0 0 14px; }
+.bee-setup legend, .bee-field { font: 700 .9rem/1.3 var(--sans); margin-bottom: 6px; }
+.bee-field { display: grid; gap: 6px; margin: 0 0 10px; }
+.bee-field textarea { width: 100%; border: 1px solid var(--rule); border-radius: var(--r-sm); background: var(--paper); color: var(--ink); padding: 10px; font: 400 1rem/1.4 var(--sans); }
+.bee-prog { display: flex; justify-content: space-between; gap: 10px; font: 700 .85rem/1.3 var(--sans); color: var(--ink-3); margin: 6px 0 6px; }
+.bee-timer { height: 10px; border-radius: 5px; background: var(--tint); overflow: hidden; }
+.bee-timer span { display: block; height: 100%; width: 100%; background: var(--m-case); transition: width .2s linear; }
+.bee-timer span.is-low { background: var(--warn); }
+.bee-clock { margin: 4px 0 8px; text-align: right; font: 800 .95rem/1 var(--sans); }
+.bee-q { padding: 16px 18px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--surface); }
+.bee-q h2 { font: 700 1.15rem/1.45 var(--sans); margin: 2px 0 14px; outline: none; }
+.bee-big { font-size: 1.35rem !important; }
+.bee-opts { display: grid; gap: 8px; }
+.bee-opt { display: flex; gap: 12px; align-items: flex-start; width: 100%; min-height: 50px; padding: 12px 14px; border: 1.5px solid var(--rule); border-radius: var(--r-md); background: var(--paper); color: var(--ink); font: 500 1rem/1.4 var(--sans); text-align: left; cursor: pointer; }
+.bee-opt__k { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--tint); font: 800 .8rem/1 var(--sans); }
+.bee-opt.is-right { border-color: var(--good); box-shadow: 0 0 0 2px var(--good) inset; }
+.bee-opt.is-wrong { border-color: var(--bad); box-shadow: 0 0 0 2px var(--bad) inset; }
+.bee-fb, .bee-ans { margin: 14px 0 8px; padding: 12px 14px; border-radius: var(--r-md); background: var(--tint); }
+.bee-fb p, .bee-ans p { margin: 6px 0 0; }
+.bee-fb.is-no strong { color: var(--bad); }
+.bee-quit { text-align: center; margin: 14px 0; }
+.bee-rev { padding: 12px 14px; margin: 0 0 10px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--surface); }
+.bee-rev p { margin: 0 0 6px; }
+.bee-board { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.bee-board div { flex: 1 1 100px; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border-radius: var(--r-md); background: var(--night); color: var(--night-ink); font: 700 .95rem/1.2 var(--sans); }
+.bee-board strong { font-size: 1.4rem; }
+.bee-teamopts { margin: 0 0 10px; padding-left: 26px; font: 500 1.05rem/1.5 var(--sans); }
+.bee-teamopts li.is-right { font-weight: 800; }
+.bee-who { display: flex; flex-wrap: wrap; gap: 8px; }
+.bee-final { padding: 0; list-style: none; counter-reset: r; }
+.bee-final li { display: flex; justify-content: space-between; padding: 12px 14px; margin: 0 0 6px; border: 1px solid var(--rule); border-radius: var(--r-md); background: var(--surface); font: 700 1.05rem/1.2 var(--sans); }
+.bee-weak { list-style: none; padding: 0; }
+.bee-weak li { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.bee-det summary { cursor: pointer; font-weight: 700; min-height: 36px; }
+.bee-check { display: inline-flex; gap: 8px; align-items: center; font-size: .92rem; }

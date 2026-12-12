@@ -13,6 +13,19 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    "version": "90.5.0",
+    "date": "2026-12-12",
+    "title": "Kaplan Quiz Bee prep",
+    "items": [
+      { "type": "feature", "text": "Quiz Bee prep for the Annual Kaplan Quiz Bee in June. It shows a countdown, the whole book split across the four June weeks, and your progress for each week. Set the weeks to match the Training Office’s division when it is announced.", "href": "#/bee", "link": "Open Quiz Bee prep" },
+      { "type": "feature", "text": "Study plan: every chapter is spread over the weeks until the end of May, grouped by June week, with the last two weeks kept for review. Tick each chapter as you finish it.", "href": "#/bee/plan" },
+      { "type": "feature", "text": "Rapid fire: timed rounds in quiz-bee style. Multiple-choice questions use the clinical cases. Identification questions show a flashcard prompt; you answer before the time runs out, then reveal and mark yourself. Rounds can cover one chapter, one June week or the whole book.", "href": "#/bee/rapid/all/mix" },
+      { "type": "feature", "text": "Team round: pass the phone for group practice. Add the teams, then the host reveals each answer after the timer and taps the team that got it. A scoreboard and final standings show at the end.", "href": "#/bee/team/all" },
+      { "type": "feature", "text": "Weak spots: your chapters ranked weakest first, using your Quiz Bee rounds, exams and flashcard ratings. Each chapter has rapid-fire and clinical-case drill buttons.", "href": "#/bee/weak" },
+      { "type": "feature", "text": "Peer review sessions: one session per plan week with a rotating presenter, the week’s chapters and high-yield lists, discussion questions, and a shared 10-question group quiz link.", "href": "#/bee/peer" }
+    ]
+  },
+  {
     "version": "90.4.0",
     "date": "2026-12-06",
     "title": "Change chapters in full screen",

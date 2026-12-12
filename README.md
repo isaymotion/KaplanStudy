@@ -1,6 +1,6 @@
 # Kaplan Study (Kaplan & Sadock Study Companion)
 
-Version 90.1.2 (November 2026). Chapter-by-chapter study app for psychiatry residents, built from *Kaplan & Sadock's Synopsis of Psychiatry*, 12th edition.
+Version 90.5.0 (December 2026). Chapter-by-chapter study app for psychiatry residents, built from *Kaplan & Sadock's Synopsis of Psychiatry*, 12th edition.
 
 Each chapter has:
 
@@ -15,6 +15,8 @@ Each chapter has:
 - **Search** across every chapter, guide, high-yield list, flashcard and glossary term. Press `/` anywhere to jump to the search box.
 
 Across all chapters:
+
+- **Kaplan Quiz Bee prep** (`#/bee`, `js/bee.js`): for the Annual Kaplan Quiz Bee every June. The hub shows a countdown and splits the book into the four June weeks; the split is editable (`#/bee/weeks`). It also has a study plan to the end of May with review weeks, timed rapid-fire rounds (multiple choice from the clinical cases, identification from the flashcards), a pass-the-phone team round with a scoreboard, weak spots by chapter, and weekly peer review sessions with presenter rotation and a shared group quiz link. Everything is saved in the browser.
 
 - **Daily review**: one queue of every card due today from every chapter, followed by new cards up to a daily limit (10, 20, 40 or 80). The home page shows what is due, per chapter.
 - **Board-style exam**: a timed (90 seconds per question) or untimed exam of clinical cases drawn at random from the chapters you pick, with shuffled answer choices, flags and a question navigator. Results show the score by topic (weakest first) and by chapter, with a *Review what I missed* walkthrough. The last 20 exams are kept.
