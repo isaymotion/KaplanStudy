@@ -4123,6 +4123,8 @@
     applyTheme(mode);
   }
   applyTheme(getTheme());
+  /* ===== Colour themes (js/skins.js, shared across the isaymotion apps) ===== */
+  if (window.Skins) Skins.init({ get: function () { return store.get('skin', 'app'); }, set: function (v) { if (v === 'app') store.del('skin'); else store.set('skin', v); } });
   (function () {
     var btn = document.getElementById('theme-btn');
     if (btn) btn.addEventListener('click', function () {
@@ -4235,12 +4237,13 @@
       (TTS.ok ? '<p class="text-size-panel__title">' + esc(t('textsize.rate')) + '</p><div class="seg">' + TTS_RATES.map(function (z) {
         return '<label><input type="radio" name="ttsRate" value="' + z[0] + '"' + (rate === z[0] ? ' checked' : '') + '><span>' + z[1] + '</span></label>';
       }).join('') + '</div><p class="text-size-panel__note">' + esc(t('textsize.ttsNote')) + '</p>' :
-        '<p class="text-size-panel__note">' + esc(t('textsize.ttsNone')) + '</p>');
+        '<p class="text-size-panel__note">' + esc(t('textsize.ttsNone')) + '</p>') + (window.Skins ? Skins.pickerHTML(t('skin.title')) : '');
     }
     function open() { build(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); var f = panel.querySelector('input:checked'); if (f) f.focus(); }
     function close() { if (panel.hidden) return; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
     btn.addEventListener('click', function (e) { e.stopPropagation(); if (panel.hidden) open(); else close(); });
     panel.addEventListener('change', function (e) {
+      if (e.target.name === 'skin' && window.Skins) Skins.set(e.target.value);
       if (e.target.name === 'textSize') { store.set('textSize', e.target.value); applyTextSize(e.target.value); syncSizeRadios(e.target.value); }
       if (e.target.name === 'ttsRate') { store.set('ttsRate', e.target.value); TTS.rateChanged(); }
     });
@@ -4289,6 +4292,7 @@
         segGroup('lang', t('about.language'), [['en', t('about.langEn')], ['tl', t('about.langTl')]], lang) +
         segGroup('theme', t('theme.title'), [['auto', t('theme.auto')], ['light', t('theme.light')], ['dark', t('theme.dark')]], getTheme()) +
         segGroup('aboutTextSize', t('textsize.title'), sizes, String(store.get('textSize', '100'))) +
+        (window.Skins ? Skins.pickerHTML(t('skin.title')) : '') +
       '</div>' +
       '<h2>' + esc(t('about.tips')) + '</h2><div class="card"><ul class="prose" style="margin:0;padding-left:1.2em">' +
         [1, 2, 3, 4, 5, 6].map(function (i) { return '<li>' + rich(t('about.tip' + i)) + '</li>'; }).join('') +
@@ -4301,6 +4305,7 @@
     var n = e.target && e.target.name, v = e.target && e.target.value;
     if (n === 'lang') { setLang(v); var again = main.querySelector('input[name="lang"]:checked'); if (again) again.focus(); }
     else if (n === 'theme') setTheme(v);
+    else if (n === 'skin' && window.Skins) Skins.set(v);
     else if (n === 'aboutTextSize') { store.set('textSize', v); applyTextSize(v); }
   });
 

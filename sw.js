@@ -4,12 +4,12 @@
    those old caches are cleared too (OLD_PREFIX), nothing else is touched. */
 const PREFIX = 'kaplan-study-';
 const OLD_PREFIX = 'ks-companion-';
-const VERSION = PREFIX + '90.5.0';
+const VERSION = PREFIX + '90.6.0';
 const CORE = [
   './',
   './index.html',
   './css/app.css',
-  './js/app.js',
+  './js/app.js', './js/skins.js',
   './js/drugs.js',
   './js/pdf.js',
   './js/qr.js',
