@@ -13,6 +13,18 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    version: '90.7.0',
+    date: '2026-12-15',
+    title: 'Easier navigation',
+    items: [
+      { type: 'update', text: 'Calmer top bar on phones: menu, back and forward, then Kaplan, Search and Aa in one row. Search opens full screen.' },
+      { type: 'update', text: 'Aa now opens a Display sheet with text size, read-aloud speed, light or dark mode and the colour themes in one place.' },
+      { type: 'update', text: 'New tab bar: Home, Chapters, Review, Drugs and More (menu, What’s new, Display, backup).' },
+      { type: 'feature', text: 'A shorter home screen: search, a card to start or continue your chapter, today’s review beside the practice exam, the chapter’s study tools as tiles and the library as a swipe row.', href: '#/' },
+      { type: 'feature', text: 'All chapters, printable handouts and teaching mode now have their own Chapters page.', href: '#/chapters' }
+    ]
+  },
+  {
     version: '90.6.0',
     date: '2026-12-15',
     title: 'Colour themes',

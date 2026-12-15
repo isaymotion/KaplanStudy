@@ -455,6 +455,7 @@
     switch (p[0]) {
       case 'search': var q = p.slice(1).join('/'); qInput.value = q; return renderSearch(q);
       case 'review': return renderReview(p[1]);
+      case 'chapters': return renderChapters();
       case 'mistakes': return renderMistakes();
       case 'weak': return renderWeak();
       case 'tools': return TOOLS ? TOOLS.route(p) : renderMissing();
@@ -575,7 +576,46 @@
     var newsStrip = unseen.length
       ? '<div class="wrap news-strip-wrap"><a class="news-strip" href="#/whats-new"><span class="news-strip__tag">New</span><span class="news-strip__text">' + esc(unseen[0].title) + (unseen.length > 1 ? ' and ' + plural(unseen.length - 1, 'more update') : '') + '</span><span class="news-strip__go">See what changed</span></a></div>'
       : '';
-    var rows = chs.slice().sort(function (a, b) { return chNumCmp(a.number, b.number); }).map(function (ch) {
+
+
+    var ft = (function () { var k = []; DECKS.forEach(function (d) { k = k.concat(deckKeys(focus, d.key)); }); return tallyKeys(k); })();
+    var contK = lastCh ? 'Continue · Chapter ' + lastCh.number : 'Start · Chapter ' + focus.number;
+    var contHref = lastCh ? last.hash : '#/c/' + focus.id + '/guide';
+    var contBtn = lastCh ? 'Continue ' + esc(lastMode ? lastMode.label.toLowerCase() : 'study') : 'Start chapter ' + focus.number;
+    var tiles = MODES.map(function (m) {
+      return '<a class="hub hub--mode c-' + m.css + '" href="' + modeHref(focus, m) + '"><span class="hub__t"><span class="hub__dot" aria-hidden="true"></span>' + esc(m.label) + '</span><span class="hub__m">' + esc(m.blurb) + '</span></a>';
+    }).join('');
+    var lib = todayPanel.slice(todayPanel.indexOf('<div class="tools">') + 19, todayPanel.lastIndexOf('</div>'));
+    var html =
+      '<div class="wrap home2 home2--study">' +
+        '<div class="home2__head"><p class="home2__eyebrow">Kaplan &amp; Sadock’s Synopsis · 12th edition</p><h1 class="home2__h">Synopsis of Psychiatry, one chapter at a time</h1></div>' +
+        '<button type="button" class="home2__search" data-open-search><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>' + esc(t('search.placeholder')) + '</span></button>' +
+      '</div>' +
+      newsStrip + backupNudge() +
+      '<div class="wrap home2 home2--study">' +
+        '<section class="cont" aria-label="' + esc(contK) + '"><p class="cont__k">' + esc(contK) + '</p><h2 class="cont__t"><a href="#/c/' + focus.id + '/guide">' + esc(focus.short || focus.title) + '</a></h2>' +
+          '<p class="cont__m">' + (ft.total ? ft.mastered + ' of ' + ft.total + ' cards mastered · ' + (ft.total - ft.fresh) + ' started' : esc(focus.title)) + '</p>' +
+          '<div class="cont__bar" aria-hidden="true"><span style="width:' + pct(ft.mastered, ft.total || 1) + '%"></span></div>' +
+          '<a class="btn btn--solid cont__go" href="' + esc(contHref) + '">' + contBtn + '</a></section>' +
+        '<div class="duo">' +
+          '<a class="duo__card" href="#/review"><span class="duo__k">Today’s review</span><span class="duo__v"><b>' + s.due + '</b> due' + (s.newToday ? ' · <b>' + s.newToday + '</b> new' : '') + '</span></a>' +
+          '<a class="duo__card" href="#/exam"><span class="duo__k">Practice exam</span><span class="duo__s">' + (lastExam ? 'Last score ' + pct(lastExam.score, lastExam.total) + '%' : 'Timed cases from the chapters you choose') + '</span></a>' +
+        '</div>' +
+        '<h2 class="home2__label">In this chapter</h2><div class="hubs hubs--modes">' + tiles + '</div>' +
+        '<h2 class="home2__label">Library and practice</h2><div class="swipe">' + lib + '</div>' +
+        '<a class="home2__more" href="#/chapters">All ' + chs.length + ' chapters, printable handouts and teaching mode</a>' +
+      '</div>';
+    setView('home', html);
+    document.title = APP_NAME;
+    var osb = main.querySelector('[data-open-search]');
+    if (osb) osb.addEventListener('click', function () { if (window.openSearch) window.openSearch(); });
+    var bl = main.querySelector('#backup-later');
+    if (bl) bl.addEventListener('click', function () { store.set('backupNudge', Date.now()); var n = main.querySelector('#backup-nudge'); if (n) n.remove(); });
+  }
+
+  function CHAPTER_ROW(ch) {
+    var upd = updatedChapters();
+    return (function (ch) {
       var keys = [];
       DECKS.forEach(function (d) { keys = keys.concat(deckKeys(ch, d.key)); });
       var t = tallyKeys(keys);
@@ -586,20 +626,13 @@
         '<div class="chapter-row__stats"><span><b>' + sectionCount(ch) + '</b> guide sections</span><span><b>' + hyCount(ch) + '</b> high-yield points</span><span><b>' + t.total + '</b> flashcards</span></div></div>' +
         '<div class="meter"><div class="meter__label">' + t.mastered + ' mastered, ' + started + ' started</div><div class="meter__bar"><span style="width:' + pct(t.mastered, t.total) + '%"></span><span class="meter__learn" style="width:' + pct(t.learning, t.total) + '%"></span></div></div>' +
         '</a></li>';
-    }).join('');
-
-    var html =
-      '<section class="hero"><div class="wrap hero__grid">' +
-        '<div><h1>Synopsis of Psychiatry, one chapter at a time</h1>' +
-        '<p class="hero__lede">Study guides, high-yield reviews and flashcards for psychiatry residents, built chapter by chapter from Kaplan &amp; Sadock\u2019s Synopsis of Psychiatry, 12th edition.</p>' +
-        '<div class="hero__actions">' + cont + '<a class="btn" href="#/exam">Take a practice exam</a></div></div>' +
-        '<nav class="refract" aria-label="Study modes for Chapter ' + focus.number + '">' +
-          '<p class="refract__for">Chapter ' + focus.number + ': <a href="#/c/' + focus.id + '/guide">' + esc(focus.short || focus.title) + '</a></p>' +
-          heroArt() + raysSVG() + '<ul class="spectrum">' + spectrum + '</ul>' +
-        '</nav>' +
-      '</div></section>' +
-      newsStrip + backupNudge() + todayPanel +
-      '<section class="wrap home-section"><h2>Chapters in the app</h2><ul class="chapter-list">' + rows + '</ul></section>' +
+    })(ch);
+  }
+  function renderChapters() {
+    var chs = allChapters(), upd = updatedChapters();
+    var rows = chs.slice().sort(function (a, b) { return chNumCmp(a.number, b.number); }).map(CHAPTER_ROW).join('');
+    var html = '<div class="wrap page"><header class="page__head"><h1>Chapters</h1><p>' + plural(chs.length, 'chapter') + ' from Kaplan &amp; Sadock’s Synopsis of Psychiatry, 12th edition.</p></header></div>' +
+      '<section class="wrap home-section"><ul class="chapter-list">' + rows + '</ul></section>' +
       '<section class="wrap home-section"><h2>For educators</h2><div class="tools tools--3">' +
         '<a class="tool" href="#/teach"><span class="tool__name">Teaching mode</span><span class="tool__meta">Present a case full screen for group discussion; reveal the answer on click.</span></a>' +
         '<div class="tool"><span class="tool__name">Printable handouts</span><span class="tool__meta">A print-ready high-yield sheet per chapter, as an answer key or a fill-in worksheet.</span><span class="tool__links">' +
@@ -613,10 +646,8 @@
         '<div><h3>Test yourself on high yield</h3><p>Switch on \u201cHide key facts\u201d and recall each blank before you tap it. Revisit the night before an exam.</p></div>' +
         '<div><h3>Review a little every day</h3><p>Do the day’s due cards, sit a timed exam each week, and clear your mistakes pile. Progress stays on this device.</p></div>' +
       '</div></section>';
-    setView('home', html);
-    document.title = APP_NAME;
-    var bl = main.querySelector('#backup-later');
-    if (bl) bl.addEventListener('click', function () { store.set('backupNudge', Date.now()); var n = main.querySelector('#backup-nudge'); if (n) n.remove(); });
+    setView('chapters', html);
+    document.title = 'Chapters — Kaplan Study';
   }
 
   /* A quiet reminder, shown only to people with real progress who have not backed it up in a month. */
@@ -655,7 +686,7 @@
         esc(m.short) + (m.deck ? '<span class="mode__count">' + (ch[m.key] || []).length + '</span>' : '') + '</a>';
     }).join('');
     return '<header class="ch-head"><div class="wrap ch-head__inner">' +
-      '<div class="ch-head__top"><p class="crumb"><a href="#/">All chapters</a></p>' + chapterNav(ch, active) + '</div>' +
+      '<div class="ch-head__top"><p class="crumb"><a href="#/chapters">All chapters</a></p>' + chapterNav(ch, active) + '</div>' +
       '<div class="ch-head__title"><span class="ch-num" aria-hidden="true">' + ch.number + '</span><h1><span class="sr-only">Chapter ' + ch.number + ': </span>' + esc(ch.title) + '</h1></div>' +
       '</div><nav class="modes wrap" aria-label="Study modes">' + tabs + '</nav></header>';
   }
@@ -3714,6 +3745,16 @@
     }
   });
   suggestBox.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  /* Phones: the search field lives behind the top bar's search icon and opens full screen */
+  function isPhone() { return window.matchMedia('(max-width: 720px)').matches; }
+  function openSearch() { document.body.classList.add('search-open'); qInput.focus(); if (qInput.value.trim()) openSuggest(qInput.value); }
+  function closeSearch() { document.body.classList.remove('search-open'); closeSuggest(); }
+  window.openSearch = function () { if (isPhone()) openSearch(); else { window.scrollTo(0, 0); qInput.focus(); qInput.select(); } };
+  var searchBtn = document.getElementById('search-btn'), searchCancel = document.getElementById('search-cancel');
+  if (searchBtn) searchBtn.addEventListener('click', function () { openSearch(); });
+  if (searchCancel) searchCancel.addEventListener('click', function () { qInput.value = ''; closeSearch(); if (searchBtn) searchBtn.focus(); });
+  qInput.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('search-open')) closeSearch(); });
+  window.addEventListener('hashchange', function () { if (document.body.classList.contains('search-open')) closeSearch(); });
   suggestBox.addEventListener('click', function (e) {
     var a = e.target.closest('a'); if (!a) return;
     e.preventDefault(); closeSuggest(); qInput.blur();
@@ -3721,7 +3762,7 @@
   });
   qInput.addEventListener('blur', function () { setTimeout(closeSuggest, 120); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && !(e.target.matches && e.target.matches('input, textarea, select'))) { e.preventDefault(); qInput.focus(); qInput.select(); }
+    if (e.key === '/' && !(e.target.matches && e.target.matches('input, textarea, select'))) { e.preventDefault(); window.openSearch(); qInput.select(); }
 
     if ((e.key === '[' || e.key === ']') && !e.metaKey && !e.ctrlKey && !e.altKey && !(e.target.matches && e.target.matches('input, textarea, select')) && !document.body.classList.contains('is-teaching')) {
       var a = document.getElementById(e.key === '[' ? 'ch-prev' : 'ch-next');
@@ -3806,6 +3847,13 @@
   document.getElementById('nav-close').addEventListener('click', function () { closeDrawer(); if (menuBtn) menuBtn.focus(); });
   backdrop.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('drawer-open')) { closeDrawer(); if (menuBtn) menuBtn.focus(); } });
+  sidenav.addEventListener('click', function (e) {
+    var m = e.target.closest('[data-more]');
+    if (!m) return;
+    closeDrawer();
+    if (m.getAttribute('data-more') === 'display' && window.openDisplayPanel) window.openDisplayPanel();
+    if (m.getAttribute('data-more') === 'backup') { var bk = document.getElementById('backup'); if (bk) bk.scrollIntoView({ behavior: 'smooth', block: 'start' }); else location.hash = '#/progress'; }
+  });
   sidenav.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a && a.getAttribute('href') === location.hash) closeDrawer(); });
   /* ---------- Sidebar button: three views on iPad and desktop ----------
      Wide screens (sidebar docked, 1000px and up): sidebar shown -> sidebar hidden -> full screen -> shown.
@@ -4075,6 +4123,10 @@
         return '<li><a class="nav-item" href="' + esc(a.href) + '" target="_blank" rel="noopener">' + icon('external') + '<span>' + esc(a.name) + '</span><span class="sr-only"> ' + esc(t('nav.newTab')) + '</span></a></li>';
       }).join(''));
     }
+    html += '<div class="nav-group nav-group--more"><ul>' +
+      '<li><button type="button" class="nav-item" data-more="display"><span class="nav-item__aa" aria-hidden="true">A<small>A</small></span><span>' + esc(t('more.display')) + '</span></button></li>' +
+      '<li><button type="button" class="nav-item" data-more="backup"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + esc(t('more.backup')) + '</span></button></li>' +
+      '</ul></div>';
     var st = sidenav.scrollTop;
     body.innerHTML = html;
     sidenav.scrollTop = st;
@@ -4114,7 +4166,7 @@
       btn.setAttribute('aria-label', label);
       btn.setAttribute('title', label);
     }
-    var radios = document.querySelectorAll('input[name="theme"]');   // the Theme segment on the About page
+    var radios = document.querySelectorAll('input[name="theme"],input[name="panelTheme"]');   // the Theme segment on the About page
     for (var j = 0; j < radios.length; j++) radios[j].checked = radios[j].value === mode;
   }
   function setTheme(mode) {
@@ -4231,21 +4283,29 @@
     function build() {
       var cur = String(store.get('textSize', '100')), rate = store.get('ttsRate', '1');
       panel.setAttribute('aria-label', t('textsize.button'));
-      panel.innerHTML = '<p class="text-size-panel__title">' + esc(t('textsize.title')) + '</p><div class="seg">' + TEXT_SIZES.map(function (z, i) {
+      var th = document.documentElement.getAttribute('data-theme') || 'auto';
+      panel.innerHTML = '<div class="sheet__grip" aria-hidden="true"></div><div class="sheet__head"><h2 class="sheet__title">' + esc(t('display.title')) + '</h2><button type="button" class="btn sheet__done" data-close-panel>' + esc(t('display.done')) + '</button></div>' +
+        '<p class="text-size-panel__title">' + esc(t('textsize.title')) + '</p><div class="seg">' + TEXT_SIZES.map(function (z, i) {
         return '<label><input type="radio" name="textSize" value="' + z[0] + '"' + (cur === z[0] ? ' checked' : '') + '><span style="font-size:' + (0.82 + i * 0.1).toFixed(2) + 'rem">' + esc(t(z[1])) + '</span></label>';
       }).join('') + '</div>' +
       (TTS.ok ? '<p class="text-size-panel__title">' + esc(t('textsize.rate')) + '</p><div class="seg">' + TTS_RATES.map(function (z) {
         return '<label><input type="radio" name="ttsRate" value="' + z[0] + '"' + (rate === z[0] ? ' checked' : '') + '><span>' + z[1] + '</span></label>';
       }).join('') + '</div><p class="text-size-panel__note">' + esc(t('textsize.ttsNote')) + '</p>' :
-        '<p class="text-size-panel__note">' + esc(t('textsize.ttsNone')) + '</p>') + (window.Skins ? Skins.pickerHTML(t('skin.title')) : '');
+        '<p class="text-size-panel__note">' + esc(t('textsize.ttsNone')) + '</p>') +
+        '<p class="text-size-panel__title">' + esc(t('theme.title')) + '</p><div class="seg">' + ['auto', 'light', 'dark'].map(function (m) {
+          return '<label><input type="radio" name="panelTheme" value="' + m + '"' + (th === m ? ' checked' : '') + '><span>' + esc(t('theme.' + m)) + '</span></label>';
+        }).join('') + '</div>' + (window.Skins ? Skins.pickerHTML(t('skin.title')) : '');
     }
     function open() { build(); panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); var f = panel.querySelector('input:checked'); if (f) f.focus(); }
     function close() { if (panel.hidden) return; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
     btn.addEventListener('click', function (e) { e.stopPropagation(); if (panel.hidden) open(); else close(); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('[data-close-panel]')) { close(); btn.focus(); } });
+    window.openDisplayPanel = function () { setTimeout(open, 0); };
     panel.addEventListener('change', function (e) {
       if (e.target.name === 'skin' && window.Skins) Skins.set(e.target.value);
       if (e.target.name === 'textSize') { store.set('textSize', e.target.value); applyTextSize(e.target.value); syncSizeRadios(e.target.value); }
       if (e.target.name === 'ttsRate') { store.set('ttsRate', e.target.value); TTS.rateChanged(); }
+      if (e.target.name === 'panelTheme') setTheme(e.target.value);
     });
     document.addEventListener('click', function (e) { if (!panel.hidden && !panel.contains(e.target) && e.target !== btn && !btn.contains(e.target)) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { close(); btn.focus(); } });
