@@ -13,6 +13,16 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    version: '90.9.0',
+    date: '2026-12-18',
+    title: 'Section list setting',
+    items: [
+      { type: 'feature', text: 'New choice under Aa: Section list. Choose Beside the text or Drop-down bar (the Jump to a section bar) for study guides on tablets held sideways and computers.' },
+      { type: 'feature', text: 'With the menu open on an upright tablet or a screen under 1100 px, the study guide text is no longer squeezed into a narrow column: those screens use the Jump to a section bar, and a tablet held sideways gets a slimmer section list.' },
+      { type: 'feature', text: 'The Jump to a section bar now slides away while you read down and comes back when you scroll up a little. It stays put while its list is open.' }
+    ]
+  },
+  {
     version: '90.8.0',
     date: '2026-12-17',
     title: 'Save the app for offline use',
