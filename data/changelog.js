@@ -13,6 +13,14 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    version: '90.9.1',
+    date: '2026-12-23',
+    title: 'Clear top bar on iPhone',
+    items: [
+      { type: 'correction', text: 'On newer iPhones the top bar could look blurred when the app was opened from the Home Screen. It now stays clear of the blurred area.' }
+    ]
+  },
+  {
     version: '90.9.0',
     date: '2026-12-18',
     title: 'Section list setting',
