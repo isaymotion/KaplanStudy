@@ -13,6 +13,14 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    version: '90.13.1',
+    date: '2026-12-24',
+    title: 'Isabella now reads every chapter',
+    items: [
+      { type: 'feature', text: 'All 84 chapters and sections are recorded in the Isabella voice, study guides and high-yield pages both. Choose Isabella in the menu under Read-aloud voice. It needs internet.', href: '#/c/ch10/guide', link: 'Try Chapter 10' }
+    ]
+  },
+  {
     version: '90.13.0',
     date: '2026-12-24',
     title: 'A better way to listen to study guides and high-yield pages',
