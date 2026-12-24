@@ -75,7 +75,7 @@ window.HOWTO = {
     },
     {
       id: 'teach', title: 'Teach with it', summary: 'Slides, teaching mode and handouts',
-      body: ['**Present**, at the top of every study guide, turns the chapter into slides. Choose the length and the parts to include on the first slide.', '**Teaching mode**, in the menu under Study tools, shows questions or cards full screen for a group. Count the room’s votes, reveal the answer, and see a summary at the end. It does not change anyone’s review schedule or mistakes.', 'Any high-yield page can be printed as a handout. **All high-yield (PDF)** in the same part of the menu covers every chapter.'],
+      body: ['**Present**, at the top of every study guide, turns the chapter into slides. Choose the length and the parts to include on the first slide. You can also save it there as a PowerPoint file.', '**Teaching mode**, in the menu under Study tools, shows questions or cards full screen for a group. Count the room’s votes, reveal the answer, and see a summary at the end. It does not change anyone’s review schedule or mistakes.', 'Any high-yield page can be printed as a handout. **All high-yield (PDF)** in the same part of the menu covers every chapter.'],
       tour: [{ at: '#/c/ch01/guide', target: '.g-present a', title: 'Present a chapter', text: 'Turns this chapter into slides. Choose Short, Standard or Full on the first slide.' },
         { at: '#/teach', target: ['#t-kind', 'main h1'], title: 'Choose what to present', text: 'Pick the chapter and the kind of questions, then show it on a big screen.' }]
     }

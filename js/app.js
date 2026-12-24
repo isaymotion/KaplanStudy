@@ -791,7 +791,7 @@
       return '<div class="g-part"><p>Part ' + (pi + 1) + '</p><h2>' + esc(pt.title).replace(/\//g, '/<wbr>') + '</h2></div>' +
         pt.sections.map(function (s) {
           n++;
-          return '<section class="g-sec" id="' + s.id + '" aria-labelledby="' + s.id + '-h"><div class="g-sec__head"><h3 id="' + s.id + '-h"><span class="g-n">' + ch.number + '.' + n + '</span><span>' + esc(s.title).replace(/\//g, '/<wbr>') + '</span></h3>' + listenBtn(s.id) + ribbonBtn(ch.id, s) + '</div>' +
+          return '<section class="g-sec" id="' + s.id + '" aria-labelledby="' + s.id + '-h"><div class="g-sec__head"><h3 id="' + s.id + '-h"><span class="g-n">' + ch.number + '.' + n + '</span><span>' + esc(s.title).replace(/\//g, '/<wbr>') + '</span></h3>' + (KS._app.presentBtn ? KS._app.presentBtn(ch, s) : '') + listenBtn(s.id) + ribbonBtn(ch.id, s) + '</div>' +
             s.blocks.map(function (b, i) { return blockHTML(b, s.id + '--' + i); }).join('') + checksHTML(ch, s) + compareChips(ch, s) + reportLink(ch, s, n) + '</section>';
         }).join('');
     }).join('');
@@ -4425,7 +4425,7 @@
 
   /* What js/present.js needs. `present` says which guide blocks each length shows ("callout:kind" for boxes). */
   KS._app = {
-    store: store, esc: esc, fmt: fmt, plain: plain, plural: plural, LETTERS: LETTERS, setView: setView, view: view, main: main,
+    store: store, esc: esc, fmt: fmt, plain: plain, plural: plural, LETTERS: LETTERS, setView: setView, route: route, view: view, main: main,
     APP: APP_NAME, BOOK: 'Kaplan & Sadock’s Synopsis of Psychiatry, 12th ed.', ATTRIBUTION: ATTRIBUTION, blockHTML: blockHTML,
     present: {
       sub: true,

@@ -13,11 +13,23 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
-    version: '90.11.0',
+    version: '90.12.0',
     date: '2026-12-24',
     title: 'How to Use, with a guided tour',
     items: [
       { type: 'feature', text: 'New How to Use page in the menu: short guides to each part of the app. Tap Show me on a topic and the app points to the real buttons, one step at a time. New users are offered a short tour the first time they open the app.', href: '#/how-to-use' }
+    ]
+  },
+  {
+    version: '90.11.0',
+    date: '2026-12-24',
+    title: 'Present mode: presenter window, single sections and PowerPoint',
+    items: [
+      { type: 'feature', text: 'Presenter window (P), on a computer: the slides stay on the projector, and a second window on your laptop shows the notes, the answers, the next slide and the clock.' },
+      { type: 'feature', text: 'Present one section: tap the small screen button beside any section title in a study guide.' },
+      { type: 'feature', text: 'Save as PowerPoint, on the first slide. Text and tables can be edited, notes are included, and each answer is on the slide after its question.', href: '#/c/ch05/present', link: 'Open Chapter 5' },
+      { type: 'feature', text: 'A time limit for the clock, a black screen (B), and larger or smaller text (+ and −). The app remembers which parts of a chapter you leave out.' },
+      { type: 'correction', text: 'Refreshing the page during a talk could show “That page is not in the app”. It now returns to the same slide.' }
     ]
   },
   {
