@@ -13,6 +13,15 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    version: '90.9.2',
+    date: '2026-12-24',
+    title: 'Home starts at Chapter 1',
+    items: [
+      { type: 'correction', text: 'For someone opening the app for the first time, Home now suggests starting at Chapter 1 instead of Chapter 35.' },
+      { type: 'correction', text: 'The Look-alikes page no longer runs past the right edge of a phone screen.' }
+    ]
+  },
+  {
     version: '90.9.1',
     date: '2026-12-23',
     title: 'Clear top bar on iPhone',

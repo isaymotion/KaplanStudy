@@ -531,7 +531,7 @@
     var chs = allChapters();
     var last = store.get('last', null);
     var lastCh = last && chapter(last.ch);
-    var focus = lastCh || chs[chs.length - 1];
+    var focus = lastCh || chs[0];
     var lastMode = last && modeBy(last.mode);
     var cont = lastCh
       ? '<a class="btn btn--solid" href="' + esc(last.hash) + '">Continue Chapter ' + lastCh.number + ' ' + esc(lastMode ? lastMode.label.toLowerCase() : 'study') + '</a>'
