@@ -77,7 +77,7 @@ KS.add("ch23-4", "highYield", [
       "**Roundtable interview**: **Masters and Johnson**, rapid treatment of **sexual dysfunction**.",
       "Feedback from a **neutral nonspouse** may be better assimilated than from the spouse.",
       "Combined therapy rationale: **no single approach** is proven superior.",
-      "**Couples therapy is chiefly indicated when **communication problems** exist.",
+      "Couples therapy is chiefly indicated when **communication problems** exist.",
       "Indication: **individual therapy has failed** to resolve relationship difficulty.",
       "Evaluate **all aspects** of the marriage; a single problem may signal a **pervasive marital disorder**.",
       "Contraindication: **severe psychosis**, especially **paranoid**.",

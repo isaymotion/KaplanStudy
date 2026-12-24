@@ -13,11 +13,30 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
-    version: '90.10.0',
+    version: '90.11.0',
     date: '2026-12-24',
     title: 'How to Use, with a guided tour',
     items: [
       { type: 'feature', text: 'New How to Use page in the menu: short guides to each part of the app. Tap Show me on a topic and the app points to the real buttons, one step at a time. New users are offered a short tour the first time they open the app.', href: '#/how-to-use' }
+    ]
+  },
+  {
+    version: '90.10.0',
+    date: '2026-12-24',
+    title: 'Present mode: any chapter as slides',
+    items: [
+      { type: 'feature', text: 'Open a chapter’s study guide and tap “Present”. The chapter becomes full-screen slides: key tables, visual summaries, exam tips and cases, then facts to recall, questions for the room and board questions. Updates since the book are marked.', href: '#/c/ch05/present', link: 'Try it with Chapter 5' },
+      { type: 'feature', text: 'Choose Short, Standard or Full on the first slide, and tick the parts of the chapter to include. Space shows the next answer or slide, the arrow keys move, S lists the slides, N shows the presenter’s notes, F fills the screen. On a phone, swipe.' },
+      { type: 'correction', text: 'Chapter 23.4 high yield: stray asterisks no longer show in the line on couples therapy.', href: '#/c/ch23-4/high-yield' }
+    ]
+  },
+  {
+    version: '90.9.2',
+    date: '2026-12-24',
+    title: 'Home starts at Chapter 1',
+    items: [
+      { type: 'correction', text: 'For someone opening the app for the first time, Home now suggests starting at Chapter 1 instead of Chapter 35.' },
+      { type: 'correction', text: 'The Look-alikes page no longer runs past the right edge of a phone screen.' }
     ]
   },
   {
