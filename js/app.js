@@ -477,6 +477,7 @@
         if (p[1] === 'presenter') return renderTeachPresenter();
         return renderTeachSetup();
       case 'progress': return renderProgress();
+      case 'how-to-use': setView('how-to-use', HowTo.page(p[1])); document.title = 'How to Use — ' + APP_NAME; return;   // js/tour.js + data/howto.js
       case 'whats-new': return renderNews();
       case 'about': return renderAbout();
       case 'all-highyield': return renderAllHighYield();
@@ -3576,6 +3577,7 @@
   /* ---------- search ---------- */
   var INDEX = null;
   var KIND = {
+    howto: { label: 'Guide', css: 'guide' },
     guide: { label: 'Study guide', css: 'guide' },
     hy: { label: 'High yield', css: 'hy' },
     diagnosis: { label: 'Diagnosis card', css: 'dx' },
@@ -3615,6 +3617,7 @@
     (KS.lookalikes || []).forEach(function (c) {
       INDEX.push({ ch: null, kind: 'compare', title: c.title, src: 'Look-alikes', text: plain(c.title + ' ' + (c.summary || '') + ' ' + c.items.join(' ') + ' ' + c.rows.map(function (r) { return r.join(' '); }).join(' ') + ' ' + (c.keys || []).join(' ')), href: '#/compare/' + c.id });
     });
+    if (window.HowTo) HowTo.searchEntries().forEach(function (e) { INDEX.push({ ch: null, kind: 'howto', src: 'How to Use', title: e.title, text: e.text, href: e.href }); });
     INDEX.forEach(function (e) { e.lc = e.text.toLowerCase(); e.lt = e.title.toLowerCase(); });
   }
   function terms(q) { return q.toLowerCase().replace(/[^\p{L}\p{N}\-\s.]/gu, ' ').split(/\s+/).filter(function (t) { return t.length > 0; }); }
@@ -3778,6 +3781,7 @@
   var menuBtn = document.getElementById('menu-btn');
   var tabMenu = document.getElementById('tab-menu');
   var ICONS = {
+    help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8M12 16.8v.2"/>',
     home: '<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
     news: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h6M9 16h6"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
@@ -3819,6 +3823,7 @@
     { tkey: 'nav.teach', href: '#/teach', icon: 'teach', group: 'Study tools', key: 'teach' },
     { tkey: 'nav.allHighYield', href: '#/all-highyield', icon: 'pdf', group: 'Study tools', key: 'all-highyield' },
     { tkey: 'nav.progress', href: '#/progress', icon: 'save', group: 'App', key: 'progress' },
+    { tkey: 'nav.howto', href: '#/how-to-use', icon: 'help', group: 'App', key: 'how-to-use' },
     { tkey: 'nav.whatsNew', href: '#/whats-new', icon: 'news', group: 'App', key: 'whats-new', badge: 'news' },
     { tkey: 'nav.about', href: '#/about', icon: 'info', group: 'App', key: 'about' }
   ];
@@ -4040,6 +4045,7 @@
   function recentSkip(h) { return !h || h === '#' || h === '#/' || /^#\/(home|search)(\/|$)/.test(h); }
   function recentEsc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function recordRecent() {
+    if (window.HowTo && (HowTo.running() || /^#\/how-to-use/.test(location.hash))) return;
     var h = recentKey(location.hash);
     if (recentSkip(h)) return;
     var head = null;   // first heading that is actually on screen (some apps keep hidden views in the page)
