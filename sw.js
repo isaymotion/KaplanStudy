@@ -4,12 +4,12 @@
    those old caches are cleared too (OLD_PREFIX), nothing else is touched. */
 const PREFIX = 'kaplan-study-';
 const OLD_PREFIX = 'ks-companion-';
-const VERSION = PREFIX + '90.12.0';
+const VERSION = PREFIX + '90.13.0';
 const CORE = ['./data/howto.js', './js/tour.js', './js/offline.js', './offline-files.json', 
   './',
   './index.html',
   './css/app.css', './css/present.css',
-  './js/app.js', './js/skins.js',
+  './js/app.js', './js/listen.js', './js/skins.js',
   './js/drugs.js',
   './js/pdf.js',
   './js/qr.js',
@@ -656,6 +656,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  if (/\/isabella-voice[^\/]*\/audio\/.*\.mp3$/.test(req.url)) return;   // voice clips stream straight from the network and are never cached here
   event.respondWith(
     fetch(req)
       .then((res) => {

@@ -429,7 +429,7 @@
 
   function setView(key, html, focusFn, opts) {
     if (view.cleanup) { view.cleanup(); view.cleanup = null; }
-    if (TTS && TTS.ok) TTS.stop();
+    if (TTS && TTS.ok && TTS.active()) TTS.stop();   // only when the built-in reader is in use: stopping it also silences the shared player
     closeGloss();
     view.key = key;
     view.focus = focusFn || null;
@@ -797,7 +797,7 @@
     }).join('');
     var g = ch.guide;
     var intro = '<p class="reading__intro">' + fmt(g.intro) + '</p>' +
-      '<p class="g-present"><a class="btn btn--solid" href="#/c/' + ch.id + '/present">Present</a><span>This chapter as slides, for a report or a teaching session.</span></p>' +
+      '<p class="g-present"><a class="btn btn--solid" href="#/c/' + ch.id + '/present">Present</a>' + (KS._app.listenBtn ? KS._app.listenBtn(ch, 'guide') : '') + '<span>Present shows this chapter as slides, for a report or a teaching session.</span></p>' +
       chapterTools(ch) +
       (g.objectives ? '<div class="objectives"><h2>By the end of this chapter you should be able to</h2><ul>' + g.objectives.map(function (o) { return '<li>' + fmt(o) + '</li>'; }).join('') + '</ul></div>' : '') +
       prepostHTML(ch) + chapterLookalikes(ch);
@@ -816,6 +816,7 @@
     // bookmark ribbons, read aloud, pre/post-test
     main.querySelector('.reading').addEventListener('click', function (e) {
       var ls = e.target.closest('[data-listen]');
+      if (ls && KS._app.listenFrom) { KS._app.listenFrom(ch, ls.getAttribute('data-listen')); return; }
       if (ls) { TTS.start(guideItems(ch, ls.getAttribute('data-listen')), 'Chapter ' + ch.number); return; }
       var pp = e.target.closest('[data-prepost]');
       if (pp) { startExam({ keys: pretestKeys(ch), timed: false, kind: pp.getAttribute('data-prepost'), ch: ch.id, chapters: [ch.id], seed: hashSeed(ch.id) }); return; }
@@ -849,7 +850,7 @@
   }
 
   function listenBtn(secId) {
-    return TTS.ok ? '<button class="g-listen" type="button" data-listen="' + secId + '" aria-label="Listen from this section" title="Listen from here"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' : '';
+    return TTS.ok || KS._app.listenFrom ? '<button class="g-listen" type="button" data-listen="' + secId + '" aria-label="Listen from this section" title="Listen from here"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>' : '';
   }
   /* Clinical tools (rating scales, calculators) that list this chapter. */
   function chapterTools(ch) {
@@ -1082,7 +1083,7 @@
       '<div class="wrap hy-page' + (quiz ? ' quiz-on' : '') + '">' +
         '<div class="hy-tools"><label class="switch"><input type="checkbox" id="hy-quiz"' + (quiz ? ' checked' : '') + '> Hide key facts</label>' +
         '<p>With key facts hidden, each bold fact becomes a blank. Say the answer, then tap the blank to check.</p>' +
-        '<a class="btn hy-tools__print" href="#/c/' + ch.id + '/handout">Printable handout</a><a class="btn" href="#/all-highyield">High-yield PDF</a><a class="btn" href="#/teach" id="hy-teach">Present as fill-in-the-blank</a>' + (TTS.ok ? '<button class="btn" type="button" id="hy-listen">Listen</button>' : '') + '</div>' +
+        '<a class="btn hy-tools__print" href="#/c/' + ch.id + '/handout">Printable handout</a><a class="btn" href="#/all-highyield">High-yield PDF</a><a class="btn" href="#/teach" id="hy-teach">Present as fill-in-the-blank</a>' + (KS._app.listenBtn ? KS._app.listenBtn(ch, 'high-yield') : TTS.ok ? '<button class="btn" type="button" id="hy-listen">Listen</button>' : '') + '</div>' +
         '<div class="hy-grid">' + topics + '</div>' +
       '</div>';
     setView(key, html, focusTarget);
@@ -3260,7 +3261,7 @@
      this device (keeping the more advanced record of each card) or replaces everything, and a snapshot taken
      just before makes the last import undoable. */
   var BACKUP_FORMAT = 'ks-study-companion-progress';
-  var BACKUP_TYPES = { srs: 'o', mistakes: 'o', bookmarks: 'o', examHistory: 'a', teachSessions: 'a', newToday: 'o', seenNews: 'v', hyQuiz: 'b', reviewPrefs: 'o', examPrefs: 'o', deckPrefs: 'o', teachPrefs: 'o', handoutPrefs: 'o', glLinks: 'b', theme: 's', prepost: 'o', textSize: 's', ttsRate: 's', laPrefs: 'o' };
+  var BACKUP_TYPES = { srs: 'o', mistakes: 'o', bookmarks: 'o', examHistory: 'a', teachSessions: 'a', newToday: 'o', seenNews: 'v', hyQuiz: 'b', reviewPrefs: 'o', examPrefs: 'o', deckPrefs: 'o', teachPrefs: 'o', handoutPrefs: 'o', glLinks: 'b', theme: 's', prepost: 'o', textSize: 's', ttsRate: 's', voice: 's', voiceSpeed: 'n', laPrefs: 'o' };
   var BACKUP_KEYS = Object.keys(BACKUP_TYPES);
   function typeOk(v, t) {
     if (t === 'o') return v && typeof v === 'object' && !Array.isArray(v);
@@ -4133,6 +4134,7 @@
     }
     html += '<div class="nav-group nav-group--more"><ul>' +
       '<li><button type="button" class="nav-item" data-more="display"><span class="nav-item__aa" aria-hidden="true">A<small>A</small></span><span>' + esc(t('more.display')) + '</span></button></li>' +
+      (window.IsabellaVoice ? '<li><button type="button" class="nav-item" data-more="voice"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.500L12 18.500v-13L7.500 9.500z M15 9a4.200 4.200 0 0 1 0 6 M17.600 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + esc(t('more.voice')) + '</span></button></li>' : '') +
       '<li><button type="button" class="nav-item" data-more="backup"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0l-4-4m4 4l4-4M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + esc(t('more.backup')) + '</span></button></li>' +
       '</ul></div>';
     var st = sidenav.scrollTop;
@@ -4306,7 +4308,8 @@
         '<p class="text-size-panel__title">' + esc(t('textsize.title')) + '</p><div class="seg">' + TEXT_SIZES.map(function (z, i) {
         return '<label><input type="radio" name="textSize" value="' + z[0] + '"' + (cur === z[0] ? ' checked' : '') + '><span style="font-size:' + (0.82 + i * 0.1).toFixed(2) + 'rem">' + esc(t(z[1])) + '</span></label>';
       }).join('') + '</div>' +
-      (TTS.ok ? '<p class="text-size-panel__title">' + esc(t('textsize.rate')) + '</p><div class="seg">' + TTS_RATES.map(function (z) {
+      (window.IsabellaVoice ? '<p class="text-size-panel__title">' + esc(t('more.voice')) + '</p><button type="button" class="btn listen-set" data-more="voice" data-close-panel>' + esc(t('textsize.voiceBtn')) + '</button><p class="text-size-panel__note">' + esc(t('textsize.voiceNote')) + '</p>' :
+        TTS.ok ? '<p class="text-size-panel__title">' + esc(t('textsize.rate')) + '</p><div class="seg">' + TTS_RATES.map(function (z) {
         return '<label><input type="radio" name="ttsRate" value="' + z[0] + '"' + (rate === z[0] ? ' checked' : '') + '><span>' + z[1] + '</span></label>';
       }).join('') + '</div><p class="text-size-panel__note">' + esc(t('textsize.ttsNote')) + '</p>' :
         '<p class="text-size-panel__note">' + esc(t('textsize.ttsNone')) + '</p>') +
@@ -4425,7 +4428,7 @@
 
   /* What js/present.js needs. `present` says which guide blocks each length shows ("callout:kind" for boxes). */
   KS._app = {
-    store: store, esc: esc, fmt: fmt, plain: plain, plural: plural, LETTERS: LETTERS, setView: setView, route: route, view: view, main: main,
+    chapter: chapter, store: store, esc: esc, fmt: fmt, plain: plain, plural: plural, LETTERS: LETTERS, setView: setView, route: route, view: view, main: main,
     APP: APP_NAME, BOOK: 'Kaplan & Sadock’s Synopsis of Psychiatry, 12th ed.', ATTRIBUTION: ATTRIBUTION, blockHTML: blockHTML,
     present: {
       sub: true,

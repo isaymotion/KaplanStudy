@@ -3,7 +3,7 @@
    Point at .ch-head, not .modes, on the study guide: scrolling down to .modes slides the jump bar over the tabs. */
 window.HOWTO = {
   prefix: 'ks:v1:',
-  restore: ['last', 'recentPages', 'teachPrefs', 'beePlan'],   // tours open Chapter 1, Quiz Bee prep and Teaching mode; put the reader's own place, plan and choices back afterwards
+  restore: ['last', 'recentPages', 'teachPrefs', 'beePlan'],   // tours open Chapters 1 and 10, Quiz Bee prep and Teaching mode; put the reader's own place, plan and choices back afterwards
   quick: ['around', 'chapters', 'review', 'lookup', 'display', 'backup'],
   topics: [
     {
@@ -71,6 +71,19 @@ window.HOWTO = {
       tour: [
         { at: '#/bee', target: 'main a[href="#/bee/plan"]', title: 'Follow a study plan', text: 'See which chapters to study each week from now until June.' },
         { at: '#/bee', target: 'main a[href="#/bee/rapid/w1/mix"]', title: 'Practice under time', text: 'Rapid fire gives you timed questions from that week’s chapters.' }
+      ]
+    },
+    {
+      id: 'listen', title: 'Listen to a chapter', summary: 'Hear study guides and high-yield pages',
+      body: [
+        'Tap **Listen** at the top of any study guide or high-yield page. A small player opens at the bottom, and keeps going while you look at other pages. In a study guide, the small speaker beside a section title starts from that section.',
+        'In the player you can pause, go back a little, or skip to the next section. Tap the section name to choose another section. Tables are not read out; the voice tells you to look at the screen.',
+        'To change the voice or speed, tap **Voice** in the player, or open the menu and tap **Read-aloud voice**. **Device voice** works offline. **Isabella** sounds more natural but needs internet, about 0.5 MB for each section.',
+        { note: 'Isabella is being recorded chapter by chapter. Read-aloud voice shows which chapters are ready. Everywhere else, the device voice reads instead.' }
+      ],
+      tour: [
+        { optional: true, at: '#/c/ch10/guide', target: '.listen-btn', title: 'Listen to the chapter', text: 'Reads this study guide aloud, section by section. High-yield pages have the same button.' },
+        { optional: true, at: '#/c/ch10/guide', target: '.g-listen', title: 'Start from one section', text: 'The small speaker beside a title starts reading from there.' }
       ]
     },
     {

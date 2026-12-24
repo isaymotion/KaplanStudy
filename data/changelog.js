@@ -13,6 +13,15 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    version: '90.13.0',
+    date: '2026-12-24',
+    title: 'A better way to listen to study guides and high-yield pages',
+    items: [
+      { type: 'feature', text: 'Tap Listen at the top of any study guide or high-yield page, or the small speaker beside a section title. The new player keeps going while you look at other pages, and lets you go back a little, jump between sections and change the speed.', href: '#/c/ch10/guide', link: 'Try Chapter 10' },
+      { type: 'feature', text: 'Two voices: your device’s own voice, which works offline, or Isabella, a natural British voice that needs internet. Choose in the menu under Read-aloud voice, which also lists the chapters Isabella has recorded so far. Other chapters use the device voice.' }
+    ]
+  },
+  {
     version: '90.12.0',
     date: '2026-12-24',
     title: 'How to Use, with a guided tour',
