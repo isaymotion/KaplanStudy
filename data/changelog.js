@@ -13,6 +13,16 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    version: '90.10.0',
+    date: '2026-12-24',
+    title: 'Present mode: any chapter as slides',
+    items: [
+      { type: 'feature', text: 'Open a chapter’s study guide and tap “Present”. The chapter becomes full-screen slides: key tables, visual summaries, exam tips and cases, then facts to recall, questions for the room and board questions. Updates since the book are marked.', href: '#/c/ch05/present', link: 'Try it with Chapter 5' },
+      { type: 'feature', text: 'Choose Short, Standard or Full on the first slide, and tick the parts of the chapter to include. Space shows the next answer or slide, the arrow keys move, S lists the slides, N shows the presenter’s notes, F fills the screen. On a phone, swipe.' },
+      { type: 'correction', text: 'Chapter 23.4 high yield: stray asterisks no longer show in the line on couples therapy.', href: '#/c/ch23-4/high-yield' }
+    ]
+  },
+  {
     version: '90.9.2',
     date: '2026-12-24',
     title: 'Home starts at Chapter 1',

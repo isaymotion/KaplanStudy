@@ -487,6 +487,7 @@
         if (!ch) return renderMissing();
         var mode = p[2] || 'guide';
         if (mode === 'handout') return renderHandout(ch);
+        if (KS.chapterRoutes && KS.chapterRoutes[mode]) return KS.chapterRoutes[mode](ch, p[3]);   // js/present.js
         store.set('last', { hash: location.hash, ch: ch.id, mode: mode === 'cards' ? (p[3] || 'diagnosis') : mode });
         if (mode === 'guide') return renderGuide(ch, p[3]);
         if (mode === 'high-yield') return renderHY(ch, p[3]);
@@ -795,6 +796,7 @@
     }).join('');
     var g = ch.guide;
     var intro = '<p class="reading__intro">' + fmt(g.intro) + '</p>' +
+      '<p class="g-present"><a class="btn btn--solid" href="#/c/' + ch.id + '/present">Present</a><span>This chapter as slides, for a report or a teaching session.</span></p>' +
       chapterTools(ch) +
       (g.objectives ? '<div class="objectives"><h2>By the end of this chapter you should be able to</h2><ul>' + g.objectives.map(function (o) { return '<li>' + fmt(o) + '</li>'; }).join('') + '</ul></div>' : '') +
       prepostHTML(ch) + chapterLookalikes(ch);
@@ -4037,7 +4039,7 @@
     h = String(h || '').split('?')[0].replace(/\/[^\/]*--\d+$/, '');
     return h;
   }
-  function recentSkip(h) { return !h || h === '#' || h === '#/' || /^#\/(home|search)(\/|$)/.test(h); }
+  function recentSkip(h) { return !h || h === '#' || h === '#/' || /^#\/(home|search)(\/|$)|\/present(\/|$)/.test(h); }
   function recentEsc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function recordRecent() {
     var h = recentKey(location.hash);
@@ -4414,6 +4416,20 @@
   buildNav();
 
   var DRUG = null, TOOLS = null, BEE = null;
+
+  /* What js/present.js needs. `present` says which guide blocks each length shows ("callout:kind" for boxes). */
+  KS._app = {
+    store: store, esc: esc, fmt: fmt, plain: plain, plural: plural, LETTERS: LETTERS, setView: setView, view: view, main: main,
+    APP: APP_NAME, BOOK: 'Kaplan & Sadock’s Synopsis of Psychiatry, 12th ed.', ATTRIBUTION: ATTRIBUTION, blockHTML: blockHTML,
+    present: {
+      sub: true,
+      leadTable: true,
+      short: ['timeline', 'heatmap', 'callout:exam'],
+      standard: ['timeline', 'heatmap', 'chronology', 'table', 'case', 'update', 'callout:exam', 'callout:caution'],
+      foot: 'Study aid in the app’s own words. Confirm doses against current labeling.',
+      end: 'An independent study aid. Not affiliated with or endorsed by the publisher.'
+    }
+  };
   loadAll().then(function () {
     if (KS.drugModule) {
       DRUG = KS.drugModule({

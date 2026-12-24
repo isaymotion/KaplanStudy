@@ -4,7 +4,7 @@
    those old caches are cleared too (OLD_PREFIX), nothing else is touched. */
 const PREFIX = 'kaplan-study-';
 const OLD_PREFIX = 'ks-companion-';
-const VERSION = PREFIX + '90.9.2';
+const VERSION = PREFIX + '90.10.0';
 const CORE = ['./js/offline.js', './offline-files.json', 
   './',
   './index.html',
@@ -15,6 +15,7 @@ const CORE = ['./js/offline.js', './offline-files.json',
   './js/qr.js',
   './js/tools.js',
   './js/bee.js',
+  './js/present.js',
   './data/app-meta.js',
   './data/changelog.js',
   './data/hospital.js',
