@@ -13,6 +13,14 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    version: '90.13.2',
+    date: '2026-12-25',
+    title: 'Antipsychotic calculator shows only the boxes it needs',
+    items: [
+      { type: 'correction', text: 'In Antipsychotic equivalents, the injection boxes (Every (days), and Dose written as) showed even for oral drugs. They now appear only when you choose a long-acting injectable. The results were not affected.', href: '#/tools/antipsychotic', link: 'Open the calculator' }
+    ]
+  },
+  {
     version: '90.13.1',
     date: '2026-12-24',
     title: 'Isabella now reads every chapter',
