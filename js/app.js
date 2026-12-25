@@ -2870,6 +2870,7 @@
     try { var r = (el.requestFullscreen || el.webkitRequestFullscreen).call(el); if (r && r.catch) r.catch(function () {}); } catch (e) { /* not supported */ }
   }
   function exitFullscreen() {
+    if (inFocus()) return;   // the app's own full screen view is on: it is left only by its own button or Esc
     try { if (isFullscreen()) { var r = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (r && r.catch) r.catch(function () {}); } } catch (e) {}
   }
 
@@ -2944,7 +2945,7 @@
           '<span class="teach__spacer"></span>' +
           '<button class="tbtn" type="button" id="t-notes" aria-expanded="' + notesOpen + '">Notes</button>' +
           '<button class="tbtn" type="button" id="t-presenter" title="Open the presenter view in its own window (P)">Presenter</button>' +
-          '<button class="tbtn" type="button" id="t-fs">' + (isFullscreen() ? 'Exit full screen' : 'Full screen') + '</button>' +
+          (inFocus() ? '' : '<button class="tbtn" type="button" id="t-fs">' + (isFullscreen() ? 'Exit full screen' : 'Full screen') + '</button>') +
           '<button class="tbtn" type="button" id="t-end">End session</button><button class="tbtn" type="button" id="t-exit">Close</button></div>' +
         '<div class="teach__stage"><div class="teach__inner' + (st.revealed ? ' is-revealed' : '') + '">' + body + '</div></div>' +
         '<div class="teach__nav"><button class="tbtn" type="button" id="t-prev"' + (S.pos ? '' : ' disabled') + '>Previous</button>' +
@@ -2969,7 +2970,7 @@
       box.querySelector('#t-notes').addEventListener('click', toggleNotes);
       var nx = box.querySelector('#t-notes-x'); if (nx) nx.addEventListener('click', toggleNotes);
       box.querySelector('#t-presenter').addEventListener('click', openPresenter);
-      box.querySelector('#t-fs').addEventListener('click', function () { if (isFullscreen()) exitFullscreen(); else enterFullscreen(); });
+      var fsBtn = box.querySelector('#t-fs'); if (fsBtn) fsBtn.addEventListener('click', function () { if (isFullscreen()) exitFullscreen(); else enterFullscreen(); });
       box.querySelector('.teach__stage').scrollTop = 0;
       persist();
     }
