@@ -61,9 +61,17 @@
     }
     return t;
   }
-  A.voiceTrack = track;   // also used by the recording tool
-  var V = window.IsabellaVoice, cur = {};
-  if (!V) return;          // offline on a first visit: app.js keeps its own reader
+  /* The player is loaded from here, not from index.html, so a slow or missing player never holds up the app.
+     Offline on a first visit it never arrives, and nothing below runs. */
+  if (window.IsabellaVoice) return start(window.IsabellaVoice);
+  var tag = document.createElement('script');
+  tag.src = 'https://isaymotion.github.io/isabella-voice/voice.js';
+  tag.onload = function () { if (window.IsabellaVoice) start(window.IsabellaVoice); };
+  document.head.appendChild(tag);
+
+  function start(V) {
+  var cur = {};
+  A.voiceTrack = track;   // for the recording tools, which wait for it: set only once the player is in
   V.init({
     app: 'kaplan', audioBase: 'https://isaymotion.github.io/isabella-voice-kaplan/', tabbar: '.tabbar', set: A.store.set,
     get: function (k, d) {   // the read-aloud speed chosen before this player existed carries over
@@ -99,4 +107,12 @@
     if (b) { var k = b.getAttribute('data-listen-track').split('/'); V.toggle(track(A.chapter(k[0]), k[1])); }
     if (e.target.closest('[data-more="voice"]')) setTimeout(V.settings, 0);
   });
+  /* The page and the menu may have been drawn before the player arrived. If not, the app adds both itself,
+     and A.chapter() must not be called yet: it would keep an empty copy of every chapter. */
+  if (!A.ready) return;
+  A.buildNav();
+  var m = /^#\/c\/([^\/]+)\/(guide|high-yield)/.exec(location.hash), ch = m && A.chapter(m[1]), at = null;
+  if (ch) ({ guide: ['.g-present a'], 'high-yield': ['#hy-listen', '#hy-teach'] })[m[2]].forEach(function (q) { at = at || document.querySelector('main ' + q); });
+  if (at && !document.querySelector('main .listen-btn')) { if (at.id === 'hy-listen') at.outerHTML = A.listenBtn(ch, m[2]); else at.insertAdjacentHTML('afterend', A.listenBtn(ch, m[2])); }
+  }
 })();

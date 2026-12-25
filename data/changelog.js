@@ -13,6 +13,14 @@
        href: "#/c/ch05/guide/s-map", link: "See the corrected section" } */
 window.APP_CHANGELOG = [
   {
+    version: '90.13.4',
+    date: '2026-12-25',
+    title: 'Opens without waiting for the voice player',
+    items: [
+      { type: 'update', text: 'The app no longer waits for the read-aloud player when it opens, so a slow connection does not hold it up. Listen works as before.' }
+    ]
+  },
+  {
     version: '90.13.3',
     date: '2026-12-25',
     title: 'Two fixes: full screen, and decimals read aloud',

@@ -4429,6 +4429,7 @@
 
   /* What js/present.js needs. `present` says which guide blocks each length shows ("callout:kind" for boxes). */
   KS._app = {
+    buildNav: buildNav,   // js/listen.js adds the voice entry to the menu
     chapter: chapter, store: store, esc: esc, fmt: fmt, plain: plain, plural: plural, LETTERS: LETTERS, setView: setView, route: route, view: view, main: main,
     APP: APP_NAME, BOOK: 'Kaplan & Sadock’s Synopsis of Psychiatry, 12th ed.', ATTRIBUTION: ATTRIBUTION, blockHTML: blockHTML,
     present: {
@@ -4460,6 +4461,7 @@
     indexCards();
     buildNav();
     route();
+    window.KS._app.ready = true;   // chapters are in and the first page is drawn
     setTopVar();
   }).catch(function (err) {
     main.innerHTML = '<div class="wrap empty" style="margin-top:48px"><h2>Chapter data did not load</h2><p>' + esc(err.message) + '. Check that every file listed in data/chapters.js exists in the repository.</p></div>';
